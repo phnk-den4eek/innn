@@ -3,192 +3,221 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dota 2 - Найкрасивіший сайт</title>
+  <title>Dota 2 Universe</title>
   <style>
-    * {margin:0; padding:0; box-sizing:border-box; font-family:"Segoe UI",sans-serif;}
-    body {background:#0a0a0a; color:#fff; line-height:1.6;}
+    /* Основні стилі */
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to right, #0f0f0f, #1c1c1c);
+      color: #fff;
+    }
 
-    /* Хедер */
     header {
-      display:flex; justify-content:space-between; align-items:center;
-      padding:20px 10%; background:rgba(0,0,0,0.8);
-      position:fixed; width:100%; top:0; z-index:1000;
-      backdrop-filter: blur(6px);
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(0,0,0,0.85);
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
     }
-    .logo {font-size:28px; font-weight:bold; color:#e74c3c;}
-    .logo span {color:#fff;}
-    nav ul {list-style:none; display:flex; gap:20px;}
-    nav a {color:#fff; text-decoration:none; transition:.3s;}
-    nav a:hover {color:#e74c3c;}
 
-    /* Hero */
+    header h1 {
+      color: #e63946;
+      font-size: 28px;
+      margin: 0;
+      letter-spacing: 2px;
+    }
+
+    nav a {
+      margin: 0 15px;
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #e63946;
+    }
+
+    section {
+      padding: 100px 40px;
+      min-height: 100vh;
+    }
+
     .hero {
-      height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center;
-      text-align:center; padding:0 20px; position:relative; overflow:hidden;
+      background: url('https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/ogre_magi.png') no-repeat center/cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      height: 100vh;
+      position: relative;
     }
-    .hero video {
-      position:absolute; top:0; left:0; width:100%; height:100%; object-fit:cover; z-index:-1; opacity:.6;
-    }
-    .hero h1 {font-size:56px; text-shadow:0 0 20px #000;}
-    .hero span {color:#e74c3c;}
-    .hero p {margin:20px 0; font-size:22px;}
-    .btn {
-      padding:12px 25px; background:#e74c3c; color:#fff; text-decoration:none;
-      border-radius:8px; transition:.3s; font-weight:bold;
-    }
-    .btn:hover {background:#c0392b; transform:scale(1.05);}
 
-    /* Про гру */
-    .about {padding:80px 10%; text-align:center;}
-    .about h2 {font-size:32px; margin-bottom:20px; color:#e74c3c;}
-    .about p {max-width:800px; margin:auto; font-size:18px; color:#ddd;}
-
-    /* Герої */
-    .heroes {padding:80px 10%; text-align:center;}
-    .heroes h2 {font-size:32px; margin-bottom:20px; color:#e74c3c;}
-    .hero-cards {
-      display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
-      gap:20px; margin-top:30px;
+    .hero h2 {
+      font-size: 50px;
+      text-shadow: 0 0 15px black;
+      animation: fadeIn 2s ease-in-out;
     }
+
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+    .section-title {
+      font-size: 36px;
+      margin-bottom: 30px;
+      text-align: center;
+      color: #e63946;
+    }
+
+    .heroes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
     .card {
-      background:#1c1c1c; border-radius:12px; padding:15px; transition:.4s;
-      opacity:0; transform:translateY(40px);
+      background: #222;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.6);
+      transition: transform 0.3s;
     }
-    .card.show {opacity:1; transform:translateY(0);}
-    .card:hover {transform:scale(1.07);}
-    .card img {max-width:100%; border-radius:8px;}
-    .card h3 {margin-top:10px;}
 
-    /* Новини */
-    .news {padding:80px 10%;}
-    .news h2 {font-size:32px; margin-bottom:20px; color:#e74c3c; text-align:center;}
-    .news-list {display:flex; flex-direction:column; gap:20px;}
-    .news article {
-      background:#1c1c1c; padding:20px; border-radius:10px;
-      opacity:0; transform:translateY(40px); transition:.5s;
+    .card:hover {
+      transform: scale(1.05);
     }
-    .news article.show {opacity:1; transform:translateY(0);}
-    .news article:hover {background:#292929;}
 
-    /* Footer */
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 20px;
+    }
+
+    .card-content h3 {
+      margin: 0 0 10px;
+      color: #f1faee;
+    }
+
+    .card-content p {
+      font-size: 14px;
+      line-height: 1.5;
+      color: #aaa;
+    }
+
     footer {
-      text-align:center; padding:30px; background:#111; margin-top:50px;
+      background: #111;
+      text-align: center;
+      padding: 20px;
+      color: #aaa;
     }
-    .socials {margin:10px 0;}
-    .socials a {
-      margin:0 10px; color:#e74c3c; text-decoration:none; font-size:20px;
-      transition:.3s;
+
+    footer a {
+      color: #e63946;
+      text-decoration: none;
+      font-weight: bold;
     }
-    .socials a:hover {color:#fff;}
+
+    /* Анімація при скролі */
+    .reveal {
+      opacity: 0;
+      transform: translateY(50px);
+      transition: all 1s ease;
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
   </style>
 </head>
 <body>
-  <!-- Навігація -->
   <header>
-    <div class="logo">Dota<span>2</span></div>
+    <h1>DOTA 2</h1>
     <nav>
-      <ul>
-        <li><a href="#home">Головна</a></li>
-        <li><a href="#about">Про гру</a></li>
-        <li><a href="#heroes">Герої</a></li>
-        <li><a href="#news">Новини</a></li>
-      </ul>
+      <a href="#about">Про гру</a>
+      <a href="#heroes">Герої</a>
+      <a href="#contact">Контакти</a>
     </nav>
   </header>
 
-  <!-- Hero -->
-  <section id="home" class="hero">
-    <video autoplay muted loop>
-      <source src="https://cdn.cloudflare.steamstatic.com/apps/dota2/videos/dota_react/heroes/intro.mp4" type="video/mp4">
-    </video>
-    <h1>Ласкаво просимо у світ <span>Dota 2</span></h1>
-    <p>Стань героєм у найепічнішій битві 5 на 5!</p>
-    <a href="#heroes" class="btn">Переглянути героїв</a>
+  <section class="hero">
+    <h2>Легендарна битва у світі Dota 2</h2>
   </section>
 
-  <!-- Про гру -->
-  <section id="about" class="about">
-    <h2>Про Dota 2</h2>
-    <p>
-      Dota 2 — це культова командна гра 5 на 5 від Valve. Тут ти можеш обрати одного з понад 120 унікальних героїв, 
-      кожен з яких має власні здібності та стиль гри. 
-      Командна стратегія, швидкі реакції та тактичне мислення вирішують долю кожної битви!
+  <section id="about" class="reveal">
+    <h2 class="section-title">Про Dota 2</h2>
+    <p style="max-width:800px; margin:0 auto; text-align:center; font-size:18px;">
+      <b>Dota 2</b> — це найпопулярніша стратегічна гра жанру MOBA, де ти керуєш героєм і борешся разом з командою за перемогу.
+      Гра вимагає не тільки швидких реакцій, але й стратегічного мислення. 
+      Щодня мільйони гравців змагаються за славу в світі Dota.
     </p>
   </section>
 
-  <!-- Герої -->
-  <section id="heroes" class="heroes">
-    <h2>Герої</h2>
-    <div class="hero-cards">
+  <section id="heroes" class="reveal">
+    <h2 class="section-title">Популярні Герої</h2>
+    <div class="heroes">
       <div class="card">
-        <img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/antimage.png" alt="Anti-Mage">
-        <h3>Anti-Mage</h3>
+        <img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/juggernaut.png" alt="Juggernaut">
+        <div class="card-content">
+          <h3>Juggernaut</h3>
+          <p>Майстер меча, який завжди прагне до перемоги. Його «Blade Fury» і «Omnislash» здатні знищити ворога миттєво.</p>
+        </div>
       </div>
       <div class="card">
         <img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/crystal_maiden.png" alt="Crystal Maiden">
-        <h3>Crystal Maiden</h3>
+        <div class="card-content">
+          <h3>Crystal Maiden</h3>
+          <p>Потужний маг підтримки. Заморожує ворогів і допомагає союзникам відновлювати ману.</p>
+        </div>
       </div>
       <div class="card">
-        <img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/pudge.png" alt="Pudge">
-        <h3>Pudge</h3>
-      </div>
-      <div class="card">
-        <img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/invoker.png" alt="Invoker">
-        <h3>Invoker</h3>
-      </div>
-      <div class="card">
-        <img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/juggernaut.png" alt="Juggernaut">
-        <h3>Juggernaut</h3>
+        <img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/axe.png" alt="Axe">
+        <div class="card-content">
+          <h3>Axe</h3>
+          <p>Безстрашний танк. Викликає ворогів на дуель і розрубує їх своєю сокирою.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Новини -->
-  <section id="news" class="news">
-    <h2>Останні новини</h2>
-    <div class="news-list">
-      <article>
-        <h3>Новий патч 7.36</h3>
-        <p>Valve випустили великий апдейт із новими механіками, балансом та героями!</p>
-      </article>
-      <article>
-        <h3>Інтернешнл</h3>
-        <p>Найбільший турнір року вже зовсім скоро! Кращі команди світу боротимуться за Aegis.</p>
-      </article>
-      <article>
-        <h3>Новий герой</h3>
-        <p>Valve анонсували нового героя, який принесе унікальний стиль гри у Dota 2.</p>
-      </article>
-    </div>
+  <section id="contact" class="reveal">
+    <h2 class="section-title">Контакти</h2>
+    <p style="text-align:center;">Створено фанатом Dota 2 ❤️ | <a href="https://www.dota2.com" target="_blank">Офіційний сайт</a></p>
   </section>
 
-  <!-- Footer -->
   <footer>
-    <p>© 2025 Dota 2 Fan Site | Зроблено з ❤️</p>
-    <div class="socials">
-      <a href="#">Facebook</a>
-      <a href="#">YouTube</a>
-      <a href="#">Twitter</a>
-    </div>
+    <p>© 2025 Dota 2 Fan Page | Зроблено з любов’ю до гри</p>
   </footer>
 
   <script>
-    // Плавна прокрутка
-    document.querySelectorAll('a[href^="#"]').forEach(link=>{
-      link.addEventListener("click",function(e){
-        e.preventDefault();
-        document.querySelector(this.getAttribute("href")).scrollIntoView({behavior:"smooth"});
-      });
+    // Анімація при скролі
+    window.addEventListener('scroll', function() {
+      const reveals = document.querySelectorAll('.reveal');
+      for (let i = 0; i < reveals.length; i++) {
+        let windowHeight = window.innerHeight;
+        let elementTop = reveals[i].getBoundingClientRect().top;
+        let elementVisible = 150;
+        if (elementTop < windowHeight - elementVisible) {
+          reveals[i].classList.add('active');
+        } else {
+          reveals[i].classList.remove('active');
+        }
+      }
     });
-
-    // Анімація при появі
-    const items=document.querySelectorAll(".card, .news article");
-    const observer=new IntersectionObserver((entries)=>{
-      entries.forEach(entry=>{
-        if(entry.isIntersecting){entry.target.classList.add("show");}
-      });
-    },{threshold:0.2});
-    items.forEach(i=>observer.observe(i));
   </script>
 </body>
 </html>
